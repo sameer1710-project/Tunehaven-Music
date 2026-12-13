@@ -1,5 +1,10 @@
 # Tunehaven — Meld × Echo × ByTune Global Music Web & Mobile App
 
+<PRIVATE>
+
+**Live website:** https://tunehaven-music-pwrb.onrender.com  
+**GitHub repository:** https://github.com/sameer1710-project/Tunehaven-Music
+
 A full-stack, responsive music streaming web app and installable PWA combining **Meld**, **Echo Music**, and **ByTune** workflows: 50 built-in browser-synthesized studio songs across 10 global albums, live streaming across **18+ languages**, podcasts, email/Gmail account sync, external playlist import, 10-band EQ + bass boost + stereo clarity limiter, smooth crossfade, live spectrum visualizer, and offline downloads.
 
 **Done by SYED SAMEER AHAMED**  
@@ -16,6 +21,16 @@ Email: `sameerahamedsyed777@gmail.com`
 - **Studio-Grade Audio Engine:** 10-band EQ (`32Hz–16kHz`) with 6 presets, Bass Boost, Stereo Clarity Dynamics Limiter, Smooth Crossfade (`3s`/`6s`), Playback Speed (`0.75x–1.5x`), Data Saver mode, and real-time Spectrum Visualizer.
 - **Every Device + Keyboard Shortcuts:** Mobile floating mini-player + bottom tab bar, Tablet grid, Desktop left rail + full dock (`Space` Play/Pause, `←/→` Seek ±5s, `Shift+←/→` Prev/Next, `↑/↓` Volume, `L` Lyrics, `Q` Queue, `E` EQ, `M` Mute).
 - **Downloads & Export Page (`#downloads`):** Download Studio `.wav` tracks/albums, `.m3u` playlists, `.json` library backups, and install as a mobile/desktop PWA.
+
+---
+
+## Live Deployment (Render)
+
+The full-stack Tunehaven application is deployed on Render:
+
+**Live URL:** https://tunehaven-music-pwrb.onrender.com
+
+The Render service is connected to this repository's `main` branch with automatic deployment enabled. New commits pushed to `main` trigger a deployment.
 
 ---
 
@@ -37,22 +52,16 @@ Then open `http://localhost:8000`.
 
 ## Deploy to GitHub & Publish on the Internet
 
-### 1. Publish Static PWA on GitHub Pages (Free)
-1. Create a new public repository on GitHub (e.g. `tunehaven-music`).
-2. Upload all files in this folder (or push via git):
-   ```bash
-   git init
-   git add .
-   git commit -m "Deploy Tunehaven Meld x Echo x ByTune Music App"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/tunehaven-music.git
-   git push -u origin main
-   ```
-3. Go to **Repository → Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.
-5. Your app will be live at `https://<your-username>.github.io/tunehaven-music/` and installable on Android, iPhone, and Desktop!
+### 1. GitHub Repository
+Repository: https://github.com/sameer1710-project/Tunehaven-Music
 
-### 2. Publish Full-Stack Server (Render / Railway / Fly.io)
-1. Connect your GitHub repository to Render or Railway.
-2. Set the Start Command to `node server.js` (or `python server.py`).
-3. Your full-stack email account sync API (`/api/auth/register`, `/api/auth/login`, `/api/user/data`) runs automatically alongside the frontend.
+### 2. Full-Stack Deployment on Render
+This project is configured for Render using the `render.yaml` Blueprint file.
+- Runtime: Node.js
+- Build command: `npm install`
+- Start command: `npm start`
+- Health check: `/api/health`
+
+Render dashboard: https://dashboard.render.com/web/srv-dcf7b2g473hc739mpkpg
+
+**Note:** The current server stores account/session data in a local JSON file. Render's free service filesystem is ephemeral, so this data may be lost after service restarts or redeployments. Use persistent storage or a managed database before relying on durable user accounts.
