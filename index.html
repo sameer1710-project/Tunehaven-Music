@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-theme="meld-dark" data-player-bg="blur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tunehaven — Meld Global Music</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#140e0f">
+</head>
+<body>
+<section id="auth">
+  <div class="pitch">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" class="logo-bg"/><path d="M8 13v6M12 9v14M16 12v8M20 7v18M24 13v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>Tunehaven</span>
+      <span class="badge">Meld × Echo × ByTune</span>
+    </div>
+    <div>
+      <h1>Every song. Every language. Best sound, zero ads.</h1>
+      <p>Stream 50+ built-in studio tracks across 10 global albums plus Echo &amp; ByTune spotlight hits, podcasts, 18+ languages, word/line-synced lyrics, 10-band EQ + bass/spatializer, and offline downloads.</p>
+    </div>
+    <div class="orbit">
+      <span>Email / Gmail Sync</span><span>18+ Languages</span><span>50+ Studio Songs</span><span>10-Band EQ</span><span>Synced Lyrics</span><span>App Import</span><span>Offline Downloads</span><span>Full-Stack &amp; PWA</span>
+    </div>
+    <p class="credit-line">Done by <b>SYED SAMEER AHAMED</b> • <a href="mailto:sameerahamedsyed777@gmail.com">sameerahamedsyed777@gmail.com</a></p>
+  </div>
+  <div class="signin">
+    <form id="authform" novalidate>
+      <div class="server-pill" id="serverBadge">Checking server mode…</div>
+      <div class="tabs"><button type="button" data-mode="in">Sign in</button><button type="button" data-mode="up">Create account</button></div>
+      <label id="namewrap">Full name<input class="field" id="dname" maxlength="40" autocomplete="name" placeholder="e.g. Syed Sameer"></label>
+      <label id="emailwrap">Email / Gmail<input class="field" id="uemail" type="email" autocomplete="email" autocapitalize="none" placeholder="you@gmail.com"></label>
+      <label id="unamewrap"><span id="unamelabel">Email, Gmail or Username</span><input class="field" id="uname" autocomplete="username" autocapitalize="none" placeholder="you@gmail.com or username"></label>
+      <label>Password<input class="field" id="pass" type="password" placeholder="At least 6 characters"></label>
+      <div id="tasteWrap" hidden>
+        <span class="field-lbl">Pick your favorite languages &amp; vibes (optional)</span>
+        <div class="chips" id="signupLangs"></div>
+      </div>
+      <p id="authmsg" role="alert"></p>
+      <button class="btn go" id="submit">Sign in</button>
+      <button class="btn" type="button" id="guest">Continue as Guest</button>
+      <p class="fine">When hosted with the included Node/Python server, accounts &amp; music libraries sync to the server database. On GitHub Pages, data stays safely saved in your browser.</p>
+    </form>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <nav aria-label="Main">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M8 13v6M12 9v14M16 12v8M20 7v18M24 13v6" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>Tunehaven</span>
+    </div>
+    <a href="#home" data-ic="home" data-nav="home"><span>Home</span></a>
+    <a href="#search" data-ic="search" data-nav="search"><span>Search</span></a>
+    <a href="#world" data-ic="world" data-nav="world"><span>Languages</span></a>
+    <a href="#library" data-ic="lib" data-nav="library"><span>Library</span></a>
+    <a href="#stats" class="deskonly" data-ic="stats" data-nav="stats"><span>Top 50</span></a>
+    <a href="#history" class="deskonly" data-ic="hist" data-nav="history"><span>History</span></a>
+    <a href="#settings" class="deskonly" data-ic="gear" data-nav="settings"><span>Settings</span></a>
+    <a href="#downloads" class="deskonly" data-ic="download" data-nav="downloads"><span>Downloads</span></a>
+    <div class="who">
+      <span class="sub">Logged in account</span>
+      <b id="whoname"></b>
+      <small id="whoemail" class="who-email"></small>
+      <button class="btn sm" id="out">Sign out</button>
+    </div>
+  </nav>
+
+  <main id="view"></main>
+
+  <div id="dock" role="region" aria-label="Mini player">
+    <div class="np">
+      <button class="np-open" id="openSheet" aria-label="Open full screen player">
+        <img class="art" id="npimg" alt="">
+        <span class="np-ring" aria-hidden="true"></span>
+        <div class="meta">
+          <b id="npt">Nothing playing</b>
+          <small id="npa">Pick a song or album to start</small>
+        </div>
+      </button>
+      <a id="nplink" target="_blank" rel="noopener" hidden title="Open source link">Source</a>
+      <button class="ic phoneonly" id="npqueuebtn" data-ic="queue" aria-label="Queue and lyrics"></button>
+      <button class="ic" id="nplike" data-ic="heart" aria-label="Like current song"></button>
+      <button class="ic phoneonly" id="mplay" aria-label="Play or pause"></button>
+    </div>
+
+    <div class="dock-center">
+      <div class="ctr">
+        <button class="ic" id="shuf" data-ic="shuf" aria-label="Shuffle"></button>
+        <button class="ic" id="prev" data-ic="prev" aria-label="Previous"></button>
+        <button class="ic" id="play" aria-label="Play"></button>
+        <button class="ic" id="next" data-ic="next" aria-label="Next"></button>
+        <button class="ic" id="rep" aria-label="Repeat"></button>
+      </div>
+      <div class="seek">
+        <span id="tcur">0:00</span>
+        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+        <span id="tdur">0:00</span>
+      </div>
+    </div>
+
+    <div class="extra">
+      <button class="ic" id="openLyricsBtn" data-ic="lyrics" title="Synced Lyrics" aria-label="Open Lyrics"></button>
+      <button class="ic" id="openEqBtn" data-ic="eq" title="10-Band Equalizer" aria-label="Open Equalizer"></button>
+      <button class="ic" id="openQueueBtn" data-ic="queue" title="Up Next Queue" aria-label="Open Queue"></button>
+      <select id="sleep" aria-label="Sleep timer">
+        <option value="0">Sleep off</option>
+        <option value="15">15 min</option>
+        <option value="30">30 min</option>
+        <option value="60">60 min</option>
+      </select>
+      <label class="volwrap" for="vol">
+        <span class="sr-only">Volume</span>
+        <input type="range" id="vol" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- Full-Screen Now Playing Sheet -->
+<section id="sheet" hidden aria-modal="true" role="dialog" aria-label="Now Playing">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet-inner">
+    <header class="sheet-top">
+      <button class="ic" id="closeSheet" data-ic="chevdown" aria-label="Minimize player"></button>
+      <div class="sheet-src">
+        <small>NOW PLAYING</small>
+        <b id="sheetFrom">Tunehaven × Meld</b>
+      </div>
+      <div class="sheet-top-actions">
+        <button class="ic" id="sheetMenuBtn" data-ic="more" aria-label="Song options"></button>
+      </div>
+    </header>
+
+    <div class="sheet-tabs" role="tablist">
+      <button type="button" role="tab" class="on" data-stab="player">Player</button>
+      <button type="button" role="tab" data-stab="lyrics">Lyrics</button>
+      <button type="button" role="tab" data-stab="queue">Queue</button>
+      <button type="button" role="tab" data-stab="eq">Equalizer</button>
+    </div>
+
+    <div class="sheet-pane on" id="pane-player">
+      <div class="sheet-art-wrap">
+        <img id="sheetArt" class="sheet-art" alt="">
+      </div>
+      <canvas id="vizCanvas" class="viz-canvas" width="360" height="44" aria-hidden="true"></canvas>
+      <div class="sheet-meta-row">
+        <div class="sheet-titles">
+          <h2 id="sheetTitle">Nothing playing</h2>
+          <p id="sheetArtist">Select a track to listen</p>
+          <button type="button" class="album-pill" id="sheetAlbumBtn" hidden></button>
+        </div>
+        <div class="sheet-quick-btns">
+          <button class="ic" id="sheetPin" data-ic="pin" title="Pin to Speed Dial" aria-label="Pin to Speed Dial"></button>
+          <button class="ic" id="sheetLike" data-ic="heart" title="Like song" aria-label="Like song"></button>
+        </div>
+      </div>
+
+      <div class="sheet-seek">
+        <input type="range" id="sheetSeek" min="0" max="1000" value="0" aria-label="Seek track">
+        <div class="sheet-times"><span id="stcur">0:00</span><span id="stdur">0:00</span></div>
+      </div>
+
+      <div class="sheet-controls">
+        <button class="ic" id="sShuf" data-ic="shuf" aria-label="Shuffle"></button>
+        <button class="ic lg" id="sPrev" data-ic="prev" aria-label="Previous"></button>
+        <button class="ic xl" id="sPlay" aria-label="Play or pause"></button>
+        <button class="ic lg" id="sNext" data-ic="next" aria-label="Next"></button>
+        <button class="ic" id="sRep" aria-label="Repeat"></button>
+      </div>
+
+      <div class="sheet-foot-bar">
+        <button class="pill-btn" id="speedBtn" title="Playback speed">1.0x</button>
+        <button class="pill-btn" id="sheetDlBtn" hidden>Download WAV</button>
+        <button class="pill-btn" id="sheetShareBtn">Share / Link</button>
+      </div>
+    </div>
+
+    <div class="sheet-pane" id="pane-lyrics">
+      <div class="lyrics-box" id="lyricsBox">
+        <p class="sub">Play a song to view synced lyrics.</p>
+      </div>
+    </div>
+
+    <div class="sheet-pane" id="pane-queue">
+      <div class="queue-head">
+        <h3>Up Next</h3>
+        <button class="pill-btn" id="clearQueueBtn">Clear</button>
+      </div>
+      <ol id="queueList" class="queue-list"></ol>
+    </div>
+
+    <div class="sheet-pane" id="pane-eq">
+      <div class="eq-head">
+        <div>
+          <h3>10-Band Equalizer</h3>
+          <p class="sub" id="eqStatus">Active for Studio, Local &amp; CORS streams</p>
+        </div>
+        <label class="switch-row">
+          <input type="checkbox" id="eqToggle" checked>
+          <span>Enabled</span>
+        </label>
+      </div>
+      <div class="chips" id="eqPresets"></div>
+      <div class="eq-sliders" id="eqSliders"></div>
+      <div class="eq-extras">
+        <label>Master Volume <input type="range" id="sVol" min="0" max="1" step="0.01" value="1"></label>
+        <label>Bass Boost <input type="range" id="eqBass" min="0" max="10" step="1" value="0"></label>
+        <label>Smooth Crossfade
+          <select id="crossfadeSel">
+            <option value="0">Off</option>
+            <option value="3">3 seconds</option>
+            <option value="6">6 seconds</option>
+          </select>
+        </label>
+        <label>Sleep Timer
+          <select id="sSleep">
+            <option value="0">Off</option>
+            <option value="15">15 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="60">60 minutes</option>
+          </select>
+        </label>
+      </div>
+      <div class="eq-extras" style="margin-top:4px">
+        <label class="switch-row" style="justify-content:space-between">
+          <span>Stereo Clarity Limiter</span>
+          <input type="checkbox" id="eqClarityToggle" checked>
+        </label>
+        <label class="switch-row" style="justify-content:space-between">
+          <span>Data Saver Mode</span>
+          <input type="checkbox" id="dataSaverToggle">
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Context Action Sheet -->
+<div id="ctxBackdrop" hidden>
+  <div id="ctx" role="menu" aria-label="Track options"></div>
+</div>
+
+<!-- Toast Feedback -->
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Hidden File Inputs -->
+<input type="file" id="localFilesInput" accept="audio/*" multiple hidden>
+<input type="file" id="importListInput" accept=".json,.csv,.m3u,.m3u8,.txt" hidden>
+
+<audio id="audio" preload="auto" crossorigin="anonymous"></audio>
+
+<script src="studio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
